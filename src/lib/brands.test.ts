@@ -40,6 +40,11 @@ describe("brandLogo", () => {
     expect(brandLogo("Lacoste")).toBe("/brands/lacoste.svg");
   });
 
+  it("handles logos that are not SVG files", () => {
+    expect(brandLogo("WIWU")).toBe("/brands/wiwu.png");
+    expect(brandLogo("Varta")).toBe("/brands/varta.jpg");
+  });
+
   it("returns null when only the name can be shown", () => {
     expect(brandLogo("Green Lion")).toBeNull();
   });

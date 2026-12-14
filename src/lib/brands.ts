@@ -3,11 +3,13 @@ import type { Product } from "./catalog";
 /** Fewest names in one half of the scrolling strip, so it is always wider than the screen. */
 const MIN_PER_HALF = 10;
 
-/** Brands whose logo is in public/brands/<slug>.svg (monochrome SVG, drawn in the text colour). */
-const BRAND_LOGOS = new Set([
-  "apple", "samsung", "jbl", "dji", "hp", "playstation", "xiaomi", "honor", "lenovo",
-  "google", "meta", "bose", "fujifilm", "epson", "insta360", "beats", "lacoste",
-]);
+/** Brands whose logo is in public/brands/<slug>.<ext>: slug (lowercase letters and digits) => file extension. */
+const BRAND_LOGOS: Record<string, "svg" | "png" | "jpg"> = {
+  apple: "svg", samsung: "svg", jbl: "svg", dji: "svg", hp: "svg", playstation: "svg", xiaomi: "svg",
+  honor: "svg", lenovo: "svg", google: "svg", meta: "svg", bose: "svg", fujifilm: "svg", epson: "svg",
+  insta360: "svg", beats: "svg", lacoste: "svg",
+  wiwu: "png", varta: "jpg", porodo: "jpg",
+};
 
 /** Catch-all brand of products with no identifiable maker: never shown in the strip. */
 const GENERIC_BRAND = "générique";
@@ -15,7 +17,8 @@ const GENERIC_BRAND = "générique";
 /** Path of the brand's logo, or null when only its name can be shown. */
 export function brandLogo(brand: string): string | null {
   const slug = brand.toLowerCase().replace(/[^a-z0-9]/g, "");
-  return BRAND_LOGOS.has(slug) ? `/brands/${slug}.svg` : null;
+  const ext = BRAND_LOGOS[slug];
+  return ext ? `/brands/${slug}.${ext}` : null;
 }
 
 /** The catalogue's brands, the best represented first, each once (case-insensitively), those with a logo first. */
