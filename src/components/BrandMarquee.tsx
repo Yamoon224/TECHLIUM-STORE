@@ -7,7 +7,7 @@ function logo(brand: string) {
   if (!src) return brand;
 
   // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG, nothing to optimise
-  return <img src={src} alt="" aria-hidden className="h-7 w-20 object-contain sm:w-24" loading="lazy" />;
+  return <img src={src} alt="" aria-hidden className="h-10 w-32 object-contain sm:w-36" loading="lazy" />;
 }
 
 /**
@@ -33,7 +33,7 @@ export function BrandMarquee({ brands }: { brands: string[] }) {
                   tabIndex={copy === 1 ? -1 : undefined}
                   aria-label={brand}
                   title={brand}
-                  className="flex h-8 items-center font-display text-lg font-bold uppercase tracking-wider text-ink-soft opacity-90 transition hover:opacity-100 hover:scale-105 sm:text-xl"
+                  className="flex h-10 items-center font-display text-lg font-bold uppercase tracking-wider text-ink-soft opacity-90 transition hover:opacity-100 hover:scale-105 sm:text-xl"
                 >
                   {logo(brand)}
                 </Link>

@@ -6,7 +6,7 @@ const MIN_PER_HALF = 10;
 /** Brands whose logo is in public/brands/<slug>.svg (monochrome SVG, drawn in the text colour). */
 const BRAND_LOGOS = new Set([
   "apple", "samsung", "jbl", "dji", "hp", "playstation", "xiaomi", "honor", "lenovo",
-  "google", "meta", "bose", "fujifilm", "epson", "insta360", "beats",
+  "google", "meta", "bose", "fujifilm", "epson", "insta360", "beats", "lacoste",
 ]);
 
 /** Catch-all brand of products with no identifiable maker: never shown in the strip. */

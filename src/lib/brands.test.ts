@@ -37,6 +37,7 @@ describe("brandLogo", () => {
     expect(brandLogo("JBL")).toBe("/brands/jbl.svg");
     expect(brandLogo("PlayStation")).toBe("/brands/playstation.svg");
     expect(brandLogo("Insta360")).toBe("/brands/insta360.svg");
+    expect(brandLogo("Lacoste")).toBe("/brands/lacoste.svg");
   });
 
   it("returns null when only the name can be shown", () => {
