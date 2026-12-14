@@ -13,6 +13,8 @@ export interface ShopInfo {
   /** The shop's point on the map; null until it is filled in. */
   location: { latitude: number; longitude: number } | null;
   tiktok_url: string | null;
+  instagram_url: string | null;
+  facebook_url: string | null;
   /** Wording about delivery, in the visitor's language when it was written. */
   delivery_info: string | null;
   /** The scrolling bar's messages, in the visitor's language; empty = the storefront's own defaults. */
