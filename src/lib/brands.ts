@@ -8,6 +8,7 @@ const BRAND_LOGOS: Record<string, "svg" | "png" | "jpg"> = {
   apple: "svg", samsung: "svg", jbl: "svg", dji: "svg", hp: "svg", playstation: "svg", xiaomi: "svg",
   honor: "svg", lenovo: "svg", google: "svg", meta: "svg", bose: "svg", fujifilm: "svg", epson: "svg",
   insta360: "svg", beats: "svg", lacoste: "svg",
+  belkin: "svg", anker: "svg",
   wiwu: "png", varta: "jpg", porodo: "jpg",
 };
 
