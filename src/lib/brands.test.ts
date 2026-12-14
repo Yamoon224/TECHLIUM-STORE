@@ -1,17 +1,22 @@
 import { describe, expect, it } from "vitest";
 import type { Product } from "./catalog";
-import { catalogueBrands, marqueeHalf } from "./brands";
+import { brandLogo, catalogueBrands, marqueeHalf } from "./brands";
 
 const withBrand = (brand: string) => ({ brand }) as Product;
 
 describe("catalogueBrands", () => {
   it("lists each brand once, the best represented first", () => {
     const products = ["Apple", "Samsung", "apple", "Apple", "Sony", " Sony "].map(withBrand);
-    expect(catalogueBrands(products)).toEqual(["Apple", "Sony", "Samsung"]);
+    expect(catalogueBrands(products)).toEqual(["Apple", "Samsung", "Sony"]);
   });
 
-  it("ignores empty brands", () => {
-    expect(catalogueBrands([withBrand(" ")])).toEqual([]);
+  it("ignores empty and generic brands", () => {
+    expect(catalogueBrands([withBrand(" "), withBrand("Générique")])).toEqual([]);
+  });
+
+  it("puts the brands that have a logo first", () => {
+    const products = ["Wiwu", "Wiwu", "Apple"].map(withBrand);
+    expect(catalogueBrands(products)).toEqual(["Apple", "Wiwu"]);
   });
 });
 
@@ -24,5 +29,17 @@ describe("marqueeHalf", () => {
     const many = Array.from({ length: 14 }, (_, i) => `B${i}`);
     expect(marqueeHalf(many)).toEqual(many);
     expect(marqueeHalf([])).toEqual([]);
+  });
+});
+
+describe("brandLogo", () => {
+  it("finds the logo of a known brand whatever its spelling", () => {
+    expect(brandLogo("JBL")).toBe("/brands/jbl.svg");
+    expect(brandLogo("PlayStation")).toBe("/brands/playstation.svg");
+    expect(brandLogo("Insta360")).toBe("/brands/insta360.svg");
+  });
+
+  it("returns null when only the name can be shown", () => {
+    expect(brandLogo("Green Lion")).toBeNull();
   });
 });
