@@ -11,7 +11,7 @@ import { getCategories, getProducts, getProductsPage, type Category, type Produc
 import { Pagination } from "@/components/Pagination";
 import { parsePage, PRODUCTS_PER_PAGE } from "@/lib/pagination";
 import { LANGUAGE_COOKIE, parseLanguage } from "@/lib/language";
-import { categoryRows, flashDeals } from "@/lib/home";
+import { categoryRows, flashDeals, newArrivals } from "@/lib/home";
 import { getHelpInfo } from "@/lib/help";
 import { BrandMarquee } from "@/components/BrandMarquee";
 import { catalogueBrands } from "@/lib/brands";
@@ -86,6 +86,7 @@ export async function HomeCatalog({ searchParams }: Pick<PageProps<"/">, "search
             </>
           ) : (
             <>
+              <Shelf title="Nouveautés" products={newArrivals(products, 6)} />
               <BrandMarquee brands={catalogueBrands(products)} />
               <ExploreSection products={products} />
               <ProductFinder products={products} whatsapp={whatsapp} />

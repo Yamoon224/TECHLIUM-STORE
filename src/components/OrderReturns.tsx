@@ -152,7 +152,7 @@ function ReturnForm({
           const available = left.get(item.offer_id) ?? 0;
           return (
             <li key={item.offer_id} className="flex items-center justify-between gap-3 py-2">
-              <span className="text-ink">
+              <span className="min-w-0 break-words text-ink">
                 {item.brand} {item.product_name}
                 <span className="block text-xs text-ink-soft">
                   {available > 0 ? (

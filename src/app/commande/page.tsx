@@ -245,11 +245,11 @@ export default function CheckoutPage() {
                       alt={item.productName}
                     />
                   </div>
-                  <span className="flex-1 text-ink">
+                  <span className="min-w-0 flex-1 break-words text-ink">
                     {item.productName} <span className="text-ink-soft">× {item.quantity}</span>
                     {item.color ? <ColorLabel color={item.color} /> : null}
                   </span>
-                  <span className="text-ink">
+                  <span className="shrink-0 text-right text-ink">
                     {lineTotal.amount} {lineTotal.label}
                   </span>
                 </li>

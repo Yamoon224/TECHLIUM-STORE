@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Product } from "./catalog";
-import { categoryRows, flashDeals } from "./home";
+import { categoryRows, flashDeals, newArrivals } from "./home";
 
 function product(id: number, price: number, compare: number | null, category = "phones", inStock = true): Product {
   return {
@@ -28,6 +28,13 @@ function product(id: number, price: number, compare: number | null, category = "
     },
   };
 }
+
+describe("newArrivals", () => {
+  it("puts the most recently added products first and respects the limit", () => {
+    const recent = newArrivals([product(2, 1, null), product(9, 1, null), product(5, 1, null)], 2);
+    expect(recent.map((p) => p.id)).toEqual([9, 5]);
+  });
+});
 
 describe("flashDeals", () => {
   it("keeps only discounted products, biggest reduction first, whatever their stock", () => {

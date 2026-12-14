@@ -65,7 +65,7 @@ export async function ProductDetail({ params }: Pick<PageProps<"/produits/[slug]
           </>
         ) : null}
         <span aria-hidden>/</span>
-        <span className="text-ink">{product.name}</span>
+        <span className="min-w-0 break-words text-ink">{product.name}</span>
       </nav>
 
       <div className="grid grid-cols-1 gap-6 rounded-sm bg-surface p-4 shadow-card border-b-4 border-b-gold md:grid-cols-[minmax(0,420px)_1fr] md:p-6">
@@ -77,10 +77,10 @@ export async function ProductDetail({ params }: Pick<PageProps<"/produits/[slug]
           images={product.images ?? []}
         />
 
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <div className="flex flex-col gap-1">
             <p className="text-sm text-gold-bright">{product.brand}</p>
-            <h1 className="font-display text-2xl font-semibold text-ink">{product.name}</h1>
+            <h1 className="break-words font-display text-xl font-semibold text-ink sm:text-2xl">{product.name}</h1>
             <p className="text-sm text-ink-soft">
               <Tr>{CONDITION_LABEL[product.condition_state]}</Tr>
               {offer && offer.warranty_months > 0 ? (
@@ -95,7 +95,7 @@ export async function ProductDetail({ params }: Pick<PageProps<"/produits/[slug]
 
           {price ? (
             <div className="flex flex-wrap items-center gap-3">
-              <p className="font-display text-3xl font-semibold text-ink">
+              <p className="font-display text-2xl font-semibold text-ink sm:text-3xl">
                 {price.amount} <span className="text-base font-medium">{price.label}</span>
               </p>
               {compareAt && percent ? (
@@ -171,9 +171,9 @@ export async function ProductDetail({ params }: Pick<PageProps<"/produits/[slug]
           {specs.length > 0 || variantAttributes.length > 0 ? (
             <dl className="flex flex-col divide-y divide-line border-y border-line text-sm md:max-w-xl">
               {[...specs, ...variantAttributes].map(([key, value]) => (
-                <div key={key} className="flex justify-between py-2">
+                <div key={key} className="flex justify-between gap-4 py-2">
                   <dt className="text-ink-soft"><Tr>{ATTRIBUTE_LABEL[key] ?? key}</Tr></dt>
-                  <dd className="text-ink">{String(value)}</dd>
+                  <dd className="min-w-0 break-words text-right text-ink">{String(value)}</dd>
                 </div>
               ))}
             </dl>

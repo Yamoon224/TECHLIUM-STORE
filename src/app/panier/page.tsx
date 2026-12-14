@@ -47,8 +47,8 @@ export default function CartPage() {
               const unit = formatMoneyParts({ amount: item.priceAmount, currency: item.currency });
 
               return (
-                <li key={`${item.offerId}-${item.color?.name ?? ""}`} className="flex items-start gap-4 p-4">
-                  <div className="w-20 shrink-0">
+                <li key={`${item.offerId}-${item.color?.name ?? ""}`} className="flex items-start gap-3 p-3 sm:gap-4 sm:p-4">
+                  <div className="w-16 shrink-0 sm:w-20">
                     <ProductTile
                       id={item.offerId}
                       brand={item.brand}
@@ -58,8 +58,8 @@ export default function CartPage() {
                     />
                   </div>
 
-                  <div className="flex flex-1 flex-col gap-1">
-                    <Link href={`/produits/${item.productSlug}`} className="text-sm font-medium text-ink hover:text-gold">
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <Link href={`/produits/${item.productSlug}`} className="break-words text-sm font-medium text-ink hover:text-gold">
                       {item.brand} {item.productName}
                     </Link>
                     {item.color ? <ColorLabel color={item.color} /> : null}
@@ -67,7 +67,7 @@ export default function CartPage() {
                       <Tr>Prix unitaire :</Tr> {unit.amount} {unit.label}
                     </p>
 
-                    <div className="mt-2 flex items-center gap-2">
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.offerId, item.quantity - 1, item.color?.name)}
@@ -97,7 +97,7 @@ export default function CartPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm font-semibold text-ink">
+                  <p className="shrink-0 text-right text-sm font-semibold text-ink">
                     {lineTotal.amount} {lineTotal.label}
                   </p>
                 </li>

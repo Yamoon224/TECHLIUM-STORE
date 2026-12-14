@@ -143,7 +143,7 @@ function Tracking({ order, token }: { order: Order; token: string }) {
                 const line = formatMoneyParts(item.line_total);
                 return (
                   <li key={item.offer_id} className="flex items-center justify-between gap-3 py-2">
-                    <span className="text-ink">
+                    <span className="min-w-0 break-words text-ink">
                       {item.brand} {item.product_name} <span className="text-ink-soft">× {item.quantity}</span>
                       {item.color ? <ColorLabel color={item.color} /> : null}
                     </span>

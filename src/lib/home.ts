@@ -1,6 +1,11 @@
 import type { Product } from "./catalog";
 import { discountPercent } from "./pricing";
 
+/** The most recently added products first (ids only ever grow), whatever order they arrive in. */
+export function newArrivals(products: readonly Product[], limit = 6): Product[] {
+  return [...products].sort((a, b) => b.id - a.id).slice(0, limit);
+}
+
 /** Products with a real reduction, biggest reduction first. */
 export function flashDeals(products: readonly Product[], limit = 6): Product[] {
   return products

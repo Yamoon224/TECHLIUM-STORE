@@ -35,6 +35,7 @@ export const PHRASES_EN: Record<string, string> = {
   "Vendeurs vérifiés": "Verified vendors",
   "Des offres contrôlées": "Checked offers",
   "Ventes Flash": "Flash Sales",
+  "Nouveautés": "New arrivals",
   "Produits": "Products",
   "Résultats pour": "Results for",
   "Voir plus": "See more",
