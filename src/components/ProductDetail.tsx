@@ -165,7 +165,7 @@ export async function ProductDetail({ params }: Pick<PageProps<"/produits/[slug]
           <h2 className="font-display text-lg font-semibold text-ink"><Tr>Détails du produit</Tr></h2>
 
           {product.description ? (
-            <p className="max-w-prose text-sm leading-relaxed text-ink-soft">{product.description}</p>
+            <p className="max-w-prose break-words text-sm leading-relaxed text-ink-soft">{product.description}</p>
           ) : null}
 
           {specs.length > 0 || variantAttributes.length > 0 ? (

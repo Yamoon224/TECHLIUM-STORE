@@ -71,12 +71,22 @@
   --shadow-card-hover: var(--card-shadow-hover);
 }
 
+/*
+ * No sideways page scroll on phones, whatever overflows. `clip` (not `hidden`) keeps the
+ * sticky header working; it is set on html as well as body because mobile browsers only
+ * honour it on the root, and overscroll-behavior stops the sideways drag from moving the page.
+ */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+  overscroll-behavior-x: none;
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans), sans-serif;
-  /* No sideways page scroll on phones; `clip` (not `hidden`) keeps the sticky header working. */
-  overflow-x: clip;
 }
 
 .gold-text {

@@ -31,7 +31,7 @@ export function ProductGallery({
   const selected = images.find((image) => image.id === selectedId) ?? images[0];
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-3">
       <ProductTile id={id} brand={brand} categoryName={categoryName} imageUrl={selected?.url} alt={alt} />
 
       {images.length > 1 ? (

@@ -69,9 +69,9 @@ export function ProductReviews({ productId }: { productId: number }) {
                     <span className="text-gold-bright" aria-label={`${review.rating} ${tr("sur")} 5`}>
                       {stars(review.rating)}
                     </span>
-                    {review.title ? <span className="font-medium text-ink">{review.title}</span> : null}
+                    {review.title ? <span className="break-words font-medium text-ink">{review.title}</span> : null}
                   </p>
-                  {review.body ? <p className="whitespace-pre-wrap text-ink-soft">{review.body}</p> : null}
+                  {review.body ? <p className="whitespace-pre-wrap break-words text-ink-soft">{review.body}</p> : null}
                   <p className="text-xs text-ink-soft">
                     {review.author_name}
                     {review.verified_purchase ? (
